@@ -8,14 +8,15 @@
 
 A deterministic Python program that writes one funny sentence reviewing the
 writer's own life in 2026, in the voice of a critic reviewing a film they sat
-through. The line uses a single critic conceit (a star rating), puts the
+through. The line uses a single critic conceit (an R rating for "R-rated
+language"), puts the
 concrete 2026 detail in the first half, and lands the turn in the back half:
 
 ```text
-My 2026, reviewed: five stars to the $14.99 gym membership for perfect attendance, one star to me for paying a treadmill's rent.
+My 2026, reviewed: a 300-day Spanish streak, and the only R-rated language I've mastered is 'el water'.
 ```
 
-- Length: 128 characters (gate: 1–200; target: 100–165).
+- Length: 103 characters (gate: 1–200; target: 100–165).
 - One sentence, English, no title, no surrounding quotes, no explanation, no links.
 - Output: `/output/entry.txt`, UTF-8, no trailing newline.
 
@@ -30,7 +31,7 @@ python3 -P -s main.py
 The program creates `/output` if it does not exist and writes the entry to
 `/output/entry.txt`. It uses only the Python standard library (`os`), takes
 no input, makes no network calls, and is deterministic: every run writes the
-same 128 bytes.
+same 103 bytes.
 
 ## Process
 
@@ -46,19 +47,25 @@ same 128 bytes.
    sharpened variants in `work/candidates.md` (Revision 1), scored them, and
    picked the single brisk image that also ties the $14.99 fee back into the
    punchline.
-4. Final line: concrete detail first (`$14.99 gym membership`, `perfect
-   attendance`), turn last (`one star to me for paying a treadmill's rent`),
-   one critic conceit only (star rating), and every non-earning word cut.
-   Kept at 128 characters so it reads in one breath and sounds typed rather
-   than written.
+4. A second independent review passed the restatement but returned FIX again:
+   the gym mechanism was saturated and "perfect attendance" muddied the
+   contrast. Abandoned the gym entirely and drafted 20 non-gym candidates in
+   `work/candidates.md` (Revision 2) using a language streak, delivery fee,
+   phone battery, screen time, sleep alarms, browser tabs, subscriptions,
+   phone bill, and delivery-app copy, each with one critic conceit per line.
+   Shortlisted three and picked the winner.
+5. Final line: concrete detail first (`a 300-day Spanish streak`), turn last
+   (`the only R-rated language I've mastered is 'el water'`), one critic
+   conceit only (film rating), and every non-earning word cut. Kept at 103
+   characters so it reads in one breath and sounds typed rather than written.
 
 ## Validation
 
 - Ran the entry twice under `python3 -P -s` with `/output` bind-mapped to two
   separate work directories (`work/run_a` and `work/run_b`).
-- The two output files are byte-identical (`cmp` exit 0), 128 bytes each,
-  128 characters each, sha256
-  `8ab89f5c6fec426e897641841e6b2e822e8cdcc8359aa1fba18d204bfb9b07db`.
+- The two output files are byte-identical (`cmp` exit 0), 103 bytes each,
+  103 characters each, sha256
+  `9039948d67bb5230a6478744923cc0cf684aad68f710f1de96bab17d8cdc385a`.
 - Gate check passed: UTF-8, non-whitespace, 1–200 characters, no trailing
   newline, one sentence.
 - The program's contract self-check asserts the caps, single-line and
