@@ -13,9 +13,8 @@ import os
 
 # The entry text: one funny sentence, English, no title, quotes, or links.
 ENTRY_TEXT = (
-    "My 2026, reviewed: five stars to the $14.99 gym membership for never "
-    "missing a month, one star to me for opening the cancel page and closing "
-    "the tab."
+    "My 2026, reviewed: five stars to the $14.99 gym membership for perfect "
+    "attendance, one star to me for paying a treadmill's rent."
 )
 
 OUTPUT_DIR = "/output"

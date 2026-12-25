@@ -12,10 +12,10 @@ through. The line uses a single critic conceit (a star rating), puts the
 concrete 2026 detail in the first half, and lands the turn in the back half:
 
 ```text
-My 2026, reviewed: five stars to the $14.99 gym membership for never missing a month, one star to me for opening the cancel page and closing the tab.
+My 2026, reviewed: five stars to the $14.99 gym membership for perfect attendance, one star to me for paying a treadmill's rent.
 ```
 
-- Length: 149 characters (gate: 1–200; target: 100–165).
+- Length: 128 characters (gate: 1–200; target: 100–165).
 - One sentence, English, no title, no surrounding quotes, no explanation, no links.
 - Output: `/output/entry.txt`, UTF-8, no trailing newline.
 
@@ -30,7 +30,7 @@ python3 -P -s main.py
 The program creates `/output` if it does not exist and writes the entry to
 `/output/entry.txt`. It uses only the Python standard library (`os`), takes
 no input, makes no network calls, and is deterministic: every run writes the
-same 149 bytes.
+same 128 bytes.
 
 ## Process
 
@@ -41,19 +41,24 @@ same 149 bytes.
    casting, and ending gags.
 2. Scored each briefly against the judge criteria (turn, specificity,
    wording, goodwill) and shortlisted the best four.
-3. Refined the winner: concrete detail first (`$14.99 gym membership`), turn
-   last (`one star to me for opening the cancel page and closing the tab`),
+3. Refined the original winner, then revised it after independent review
+   feedback that its second half was wordy and landed soft. Added 12
+   sharpened variants in `work/candidates.md` (Revision 1), scored them, and
+   picked the single brisk image that also ties the $14.99 fee back into the
+   punchline.
+4. Final line: concrete detail first (`$14.99 gym membership`, `perfect
+   attendance`), turn last (`one star to me for paying a treadmill's rent`),
    one critic conceit only (star rating), and every non-earning word cut.
-4. Kept the line at 149 characters so it reads in one breath and sounds
-   typed rather than written.
+   Kept at 128 characters so it reads in one breath and sounds typed rather
+   than written.
 
 ## Validation
 
 - Ran the entry twice under `python3 -P -s` with `/output` bind-mapped to two
   separate work directories (`work/run_a` and `work/run_b`).
-- The two output files are byte-identical (`cmp` exit 0), 149 bytes each,
-  149 characters each, sha256
-  `578f111b875faac471893c8b60e8e6a8d6d2ccbd0311629cfef74cee2bed8a34`.
+- The two output files are byte-identical (`cmp` exit 0), 128 bytes each,
+  128 characters each, sha256
+  `8ab89f5c6fec426e897641841e6b2e822e8cdcc8359aa1fba18d204bfb9b07db`.
 - Gate check passed: UTF-8, non-whitespace, 1–200 characters, no trailing
   newline, one sentence.
 - The program's contract self-check asserts the caps, single-line and
